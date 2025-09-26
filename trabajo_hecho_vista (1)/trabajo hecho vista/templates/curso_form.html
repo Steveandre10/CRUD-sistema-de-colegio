@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ 'Editar' if curso else 'Agregar' }} Curso</h2>
+<form method="post">
+    Nombre: <input type="text" name="nombre" value="{{ curso.nombre if curso else '' }}"><br>
+    Descripción: <textarea name="descripcion">{{ curso.descripcion if curso else '' }}</textarea><br>
+    <input type="submit" value="Guardar">
+</form>
+{% endblock %}

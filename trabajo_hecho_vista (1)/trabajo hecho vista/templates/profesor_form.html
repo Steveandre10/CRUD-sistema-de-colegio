@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ 'Editar' if profesor else 'Agregar' }} Profesor</h2>
+<form method="post">
+    <label for="nombre_profesor">Nombre:</label>
+    <input type="text" name="nombre_profesor" id="nombre_profesor" required value="{{ profesor.nombre_profesor if profesor else '' }}">
+    <br><br>
+
+    <label for="correo_profesor">Correo:</label>
+    <input type="email" name="correo_profesor" id="correo_profesor" required value="{{ profesor.correo_profesor if profesor else '' }}">
+    <br><br>
+
+    <label for="curso_id">Curso:</label>
+    <select name="curso_id" id="curso_id">
+        <option value="">-- Selecciona un curso --</option>
+        {% for curso in cursos %}
+            <option value="{{ curso.id }}" {% if profesor and curso.id == profesor.curso_id %}selected{% endif %}>
+                {{ curso.nombre }}
+            </option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <button type="submit">Guardar</button>
+</form>
+{% endblock %}

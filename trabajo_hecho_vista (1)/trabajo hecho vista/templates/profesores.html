@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Profesores</h2>
+<a href="{{ url_for('agregar_profesor') }}">Agregar Profesor</a>
+<table border="1">
+    <tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Curso</th><th>Acciones</th></tr>
+    {% for p in profesores %}
+    <tr>
+        <td>{{ p.id_profesor }}</td>
+        <td>{{ p.nombre_profesor }}</td>
+        <td>{{ p.correo_profesor }}</td>
+        <td>{{ p.curso }}</td>
+        <td>
+            <a href="{{ url_for('editar_profesor', id=p.id_profesor) }}">Editar</a> |
+            <a href="{{ url_for('eliminar_profesor', id=p.id_profesor) }}">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

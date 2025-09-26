@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Bienvenido al Sistema de Gestión Escolar</h1>
+
+<ul>
+    <li><a href="{{ url_for('listar_estudiantes') }}">📚 Ver Estudiantes</a></li>
+    <li><a href="{{ url_for('listar_cursos') }}">🏫 Ver Cursos</a></li>
+    <li><a href="{{ url_for('agregar_estudiante') }}">➕ Agregar Estudiante</a></li>
+    <li><a href="{{ url_for('agregar_curso') }}">➕ Agregar Curso</a></li>
+</ul>
+{% endblock %}

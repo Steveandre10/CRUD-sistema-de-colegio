@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ 'Editar' if estudiante else 'Agregar' }} Estudiante</h2>
+<form method="post">
+    Nombre: <input type="text" name="nombre" value="{{ estudiante.nombre if estudiante else '' }}"><br>
+    Correo: <input type="email" name="correo" value="{{ estudiante.correo if estudiante else '' }}"><br>
+    Curso: 
+    <select name="curso_id">
+        <option value="">-- Sin curso --</option>
+        {% for c in cursos %}
+        <option value="{{ c.id }}" {% if estudiante and estudiante.curso_id == c.id %}selected{% endif %}>{{ c.nombre }}</option>
+        {% endfor %}
+    </select><br>
+    <input type="submit" value="Guardar">
+</form>
+{% endblock %}
